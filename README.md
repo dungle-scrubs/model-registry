@@ -115,13 +115,13 @@ model-registry checks the sections it owns, such as `profiles`. model-router che
 ```json
 "low-cost": {
   "description": "The cheapest routes.",
-  "routes": ["glm-5.3@pi", "minimax-m3@pi", "glm-5.3-flash@pi/zai"]
+  "routes": ["glm-5.3@pi", "qwen3.6-35b-a3b@pi/lmstudio", "glm-5.3-flash@pi/zai"]
 }
 ```
 
 ```console
 $ MODEL_ROUTER_PROFILE=low-cost model-router '{"task":"implement"}' | jq -c '[.routes[].label]'
-["glm-5.3@pi","glm-5.3-flash@pi/zai","minimax-m3@pi"]
+["glm-5.3@pi","glm-5.3-flash@pi/zai","qwen3.6-35b-a3b@pi/lmstudio"]
 $ model-router check 2>&1 | jq -r '.error.message, .error.problems[0].message'
 declared profile coverage has 28 unrecorded gaps.
 profile "low-cost", task "code-review", stakes "low": no route in profile "low-cost" reaches taste 7 (best 5).
